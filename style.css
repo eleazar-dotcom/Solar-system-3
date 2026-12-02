@@ -1,0 +1,137 @@
+:root {
+  --space: #05060d;
+  --ink: #e9ecf5;
+  --dim: #8b93ad;
+  --sun: #ffb347;
+  --line: rgba(233, 236, 245, 0.14);
+  --glass: rgba(10, 12, 24, 0.66);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--space);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#scene { position: fixed; inset: 0; }
+
+.title {
+  position: fixed;
+  top: 28px;
+  left: 32px;
+  max-width: 330px;
+  pointer-events: none;
+}
+.title h1 { margin: 0 0 8px; font: 600 1.5rem/1.1 "Unbounded", sans-serif; }
+.title p { margin: 0; color: var(--dim); font-size: 0.85rem; line-height: 1.45; }
+
+.info {
+  position: fixed;
+  top: 28px;
+  right: 32px;
+  width: 290px;
+  padding: 16px 18px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.info[hidden] { display: none; }
+.info h2 { margin: 0 0 4px; font: 600 1.1rem/1.2 "Unbounded", sans-serif; }
+.info p { margin: 0 0 12px; color: var(--dim); font-size: 0.82rem; line-height: 1.4; }
+.info dl { margin: 0; display: grid; gap: 8px; }
+.info dl div { display: flex; justify-content: space-between; gap: 14px; font-size: 0.84rem; }
+.info dt { color: var(--dim); }
+.info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+.panel {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: min(960px, calc(100% - 24px));
+  padding: 14px 16px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+.clock { font-variant-numeric: tabular-nums; min-width: 11.5em; }
+.slider, .check { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+.slider output { color: var(--ink); min-width: 3em; font-variant-numeric: tabular-nums; }
+.check input, input[type="range"] { accent-color: var(--sun); }
+input[type="range"] { width: 130px; }
+
+.pill, .dock button, .seg button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.pill:hover, .dock button:hover, .seg button:hover { background: rgba(255, 255, 255, 0.07); }
+
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { padding: 4px 11px; font-size: 0.82rem; }
+.seg button[aria-pressed="true"], .dock button.active {
+  border-color: var(--sun);
+  background: rgba(255, 179, 71, 0.12);
+}
+
+.dock { display: flex; gap: 8px; flex-wrap: wrap; }
+.dock button { display: inline-flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+.dock .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* Labels pinned to bodies in the 3D scene */
+.label {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, #fff);
+  box-shadow: 0 0 0 2px rgba(5, 6, 13, 0.6);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.25s;
+}
+.label .name {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 0 6px #000, 0 0 2px #000;
+}
+.label.near { opacity: 0; pointer-events: none; }
+body.hide-labels .label { opacity: 0; pointer-events: none; }
+
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .title { top: 14px; left: 16px; max-width: 260px; }
+  .title p, .info { display: none; }
+  .panel { bottom: 10px; }
+  input[type="range"] { width: 100px; }
+}
